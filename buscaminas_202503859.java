@@ -19,7 +19,7 @@ public class buscaminas_202503859{
         """);
     sc.nextLine();
 
-    dificultad_202503859 menu = new dificultad_202503859();
+    Dificultad menu = new Dificultad();
     menu.menuDificultad();
     }
 
