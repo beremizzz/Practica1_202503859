@@ -48,7 +48,10 @@ public class Dificultad {
         
         
         Tablero tableroJuego = new Tablero();
-        tableroJuego.mostrarTablero(tamano);
+        tableroJuego.minasTablero(tamano);
+        tableroJuego.crearTableroInicial(tamano);
+        Juego iniciajuego = new Juego();
+        iniciajuego.iniciarPartida(tableroJuego, tamano);
         
     }//fin del menu de dificulad
     
