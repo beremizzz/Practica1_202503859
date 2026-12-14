@@ -1,8 +1,8 @@
 import java.util.Scanner;
 
-public class buscaminas_202503859{
+public class Buscaminas_202503859{
 
-    public void main(String[] args) {
+    public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
         System.out.print(""" 
