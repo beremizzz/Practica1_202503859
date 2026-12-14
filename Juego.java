@@ -54,7 +54,7 @@ public class Juego {
                         continue;
                     }
 
-                //corrobora que la casilla escogida no hay mina
+                //corrobora que la casilla escogida no tenga mina
                 if (tablero.esMina(fila, columna)){ //si hay mina
                     System.out.println("----------------------------------------------"); 
                     System.out.println("¡Boom! Encontraste una mina. Fin de la partida.");
@@ -117,14 +117,56 @@ public class Juego {
                     // Actualizamos el tablero visible según las minas alrededor
                     if (minasCercanas == 0) {
                         tablero.tablero[fila][columna] = ' '; // 
-                    } else {
+                    }
+                    else {
                         // Convierte un número del 1 al 8 a su carácter ('1'..'8')
                         tablero.tablero[fila][columna] = (char) ('0' + minasCercanas);
                     }
 
                     casillasDescubiertas++;
                     System.out.println("Casilla segura. Minas alrededor: " + minasCercanas);
+//
+                    //abrir las 4 direcciones si tienen un numero
+                    int[][] direcciones = {
+                        {-1, 0}, // arriba
+                        {1, 0},  // abajo
+                        {0, -1}, // izquierda
+                        {0, 1}   // derecha
+                    };
 
+                    for (int d = 0; d < direcciones.length; d++) {
+                        int nuevaFila = fila + direcciones[d][0];
+                        int nuevaColumna = columna + direcciones[d][1];
+
+                        // Verificar límites del tablero
+                        if (nuevaFila >= 0 && nuevaFila < tamano && nuevaColumna >= 0 && nuevaColumna < tamano) {
+                            // Solo si está tapada ('X') y NO es mina
+                            if (tablero.tablero[nuevaFila][nuevaColumna] == 'X' && tablero.tableroMinas[nuevaFila][nuevaColumna] != '*') {
+                                // Contar cuántas minas rodean a esa casilla vecina 
+                                int vecinosMina = 0;
+                                for (int df = -1; df <= 1; df++) {
+                                    for (int dc = -1; dc <= 1; dc++) {
+                                        if (df == 0 && dc == 0) {
+                                            continue;
+                                        }
+                                        int vecinafila = nuevaFila + df;
+                                        int vecinacolumna = nuevaColumna + dc;
+                                        if (vecinafila >= 0 && vecinafila < tamano && vecinacolumna >= 0 && vecinacolumna < tamano) {
+                                            if (tablero.tableroMinas[vecinafila][vecinacolumna] == '*') {
+                                                vecinosMina++;
+                                            }
+                                        }
+                                    }
+                                }
+
+                                if (vecinosMina > 0) {
+                                    tablero.tablero[nuevaFila][nuevaColumna] = (char) ('0' + vecinosMina);
+                                    casillasDescubiertas++;
+                                }
+                            }
+                        }
+                    }
+//
                     //Se comprueba si ya gano
                     if (casillasDescubiertas == casillasPorDescubrir) {
                         System.out.println("----------------------------------------");
@@ -154,14 +196,17 @@ public class Juego {
                     
                 }
 
-            } else if (opcion.equalsIgnoreCase("R")) {
-                // Aquí luego reiniciamos tableros y minas
-                System.out.println("Elegiste Reiniciar (pendiente de armar)");
+            } else if (opcion.equalsIgnoreCase("R")) { // si el usuario escoge reiniciar
+                System.out.println("Reiniciando partida...");
+                jugando = false;
+                Dificultad nuevojuego = new Dificultad();
+                nuevojuego.menuDificultad();
+                return;
 
-            } else if (opcion.equalsIgnoreCase("S")) {
+            } else if (opcion.equalsIgnoreCase("S")) { // si el usuario escoge salir
                 System.out.println("Saliendo del juego...");
                 jugando = false;
-            } else {
+            } else { // si el usuario escribe un dato no valido
                 System.out.println("Opcion no valida.");
             }
         }
